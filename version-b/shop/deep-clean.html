@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Fresh] 딥 클린 & 실키 리페어 | 프루티드</title>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    :root { --primary: #1A1A1A; --secondary: #4CAF50; --background: #FFFFFF; --surface: #F9F9F9; --text: #333; --muted: #888; --border: #E5E5E5; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Pretendard', sans-serif; background: var(--background); color: var(--text); }
+    .promo-bar { background: #6B4E9B; color: white; text-align: center; padding: 12px; font-size: 14px; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; border-bottom: 1px solid var(--border); }
+    .logo { font-size: 24px; font-weight: 700; color: #6B4E9B; text-decoration: none; }
+    .nav-menu { display: flex; gap: 32px; }
+    .nav-menu a { font-size: 14px; font-weight: 500; color: var(--text); text-decoration: none; }
+    .nav-utils { display: flex; gap: 20px; }
+    .nav-utils a { font-size: 20px; color: var(--text); text-decoration: none; }
+    .breadcrumb { padding: 16px 40px; font-size: 13px; color: var(--muted); background: var(--surface); }
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .product-section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 40px; max-width: 1200px; margin: 0 auto; }
+    .product-gallery { position: sticky; top: 20px; }
+    .main-image { width: 100%; aspect-ratio: 1; background: var(--surface); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+    .main-image img { width: 100%; height: 100%; object-fit: cover; }
+    .product-info .badges { display: flex; gap: 8px; margin-bottom: 16px; }
+    .badge { padding: 6px 12px; font-size: 12px; font-weight: 600; border-radius: 4px; background: var(--secondary); color: white; }
+    .product-title { font-size: 28px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+    .product-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+    .product-desc { font-size: 15px; line-height: 1.8; color: var(--text); margin-bottom: 32px; }
+    .set-items { display: flex; gap: 16px; margin-bottom: 32px; padding: 24px; background: var(--surface); border-radius: 8px; }
+    .set-item { flex: 1; text-align: center; }
+    .set-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
+    .set-item .name { font-size: 13px; color: var(--primary); margin-bottom: 4px; }
+    .set-item .price { font-size: 12px; color: var(--muted); }
+    .price-box { padding: 24px; background: var(--surface); border-radius: 8px; margin-bottom: 24px; }
+    .price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    .price-original { font-size: 16px; color: var(--muted); text-decoration: line-through; }
+    .price-sale { font-size: 28px; font-weight: 700; color: var(--secondary); }
+    .discount { font-size: 14px; color: #E53935; font-weight: 600; }
+    .action-buttons { display: flex; gap: 12px; margin-bottom: 16px; }
+    .btn { flex: 1; padding: 16px; font-size: 15px; font-weight: 600; border: none; border-radius: 4px; cursor: pointer; }
+    .btn-cart { background: white; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-buy { background: var(--secondary); color: white; }
+    .benefits-section { padding: 60px 40px; background: var(--surface); }
+    .benefits-section .container { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .benefits-section h2 { font-size: 24px; font-weight: 600; color: var(--primary); margin-bottom: 40px; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .benefit-card { padding: 32px; background: white; border-radius: 8px; }
+    .benefit-card h3 { font-size: 16px; color: var(--primary); margin-bottom: 8px; }
+    .benefit-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .footer { background: var(--primary); color: white; padding: 40px; text-align: center; }
+    .footer-logo { font-size: 20px; font-weight: 700; }
+    @media (max-width: 1024px) { .product-section { grid-template-columns: 1fr; } .product-gallery { position: relative; } .benefits-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .header { padding: 12px 20px; } .nav-menu { display: none; } .product-section, .benefits-section { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="promo-bar">🎁 첫구매 최대 60% 할인 + 5,000원 쿠폰</div>
+  <header class="header">
+    <a href="../index.html" class="logo"><img src="../../images/로고/prtd_logo_BK.png" alt="PROOTED" style="height: 34px;"></a>
+    <nav class="nav-menu"><a href="index.html">SHOP</a><a href="../story/index.html">SUPERFOOD STORY</a><a href="../brand/index.html">BRAND</a><a href="#">COMMUNITY</a></nav>
+    <div class="nav-utils"><a href="#">🔍</a><a href="#">👤</a><a href="#">🛒</a></div>
+  </header>
+  <div class="breadcrumb"><a href="../index.html">홈</a> > <a href="index.html">SHOP</a> > 세트 > 딥 클린 & 실키 리페어</div>
+
+  <section class="product-section">
+    <div class="product-gallery">
+      <div class="main-image"><img src="../../images/퍼플+그린+옐로우/260123-prooted57661.jpg" alt="딥 클린 세트"></div>
+    </div>
+    <div class="product-info">
+      <div class="badges"><span class="badge">지성두피 추천</span></div>
+      <h1 class="product-title">[FRESH] 딥 클린 & 실키 리페어</h1>
+      <p class="product-subtitle">Deep Clean & Silky Repair Set</p>
+      <p class="product-desc">두피 유분은 싹 비우고, 모발 끝 영양만 남기는 '결보습족' 루틴.<br>그린으로 두피를 맑게 클렌징하고 옐로우로 모발에 단백질을 채웁니다.</p>
+      <div class="set-items">
+        <div class="set-item">
+          <img src="../../images/그린샴푸/260123-prooted57595.jpg" alt="그린클렌징 샴푸">
+          <p class="name">그린클렌징 케일 샴푸</p>
+          <p class="price">₩22,400</p>
+        </div>
+        <div class="set-item">
+          <img src="../../images/옐로우트리트먼트/260123-prooted57608.jpg" alt="바나나에그 트리트먼트">
+          <p class="name">바나나에그 트리트먼트</p>
+          <p class="price">₩15,200</p>
+        </div>
+      </div>
+      <div class="price-box">
+        <div class="price-row"><span class="price-original">₩54,000</span><span class="price-sale">₩43,200</span><span class="discount">20% OFF</span></div>
+      </div>
+      <div class="action-buttons"><button class="btn btn-cart">장바구니</button><button class="btn btn-buy">바로 구매</button></div>
+    </div>
+  </section>
+
+  <section class="benefits-section">
+    <div class="container">
+      <h2>이런 분께 추천해요</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card"><h3>지성 두피</h3><p>피지 분비가 많아 깔끔한 클렌징이 필요한 분</p></div>
+        <div class="benefit-card"><h3>손상 모발</h3><p>염색/펌으로 모발 끝이 푸석한 분</p></div>
+        <div class="benefit-card"><h3>청량한 마무리</h3><p>개운하면서도 부드러운 결을 원하는 분</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="footer-logo"><img src="../../images/로고/prtd_logo_WH.png" alt="PROOTED" style="height: 20px;"></div></footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUPERFOOD STORY | 프루티드</title>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    :root { --primary: #1A1A1A; --secondary: #6B4E9B; --green: #4CAF50; --yellow: #F9A825; --background: #FFFFFF; --surface: #F9F9F9; --text: #333; --muted: #888; --border: #E5E5E5; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Pretendard', sans-serif; background: var(--background); color: var(--text); }
+    .promo-bar { background: var(--secondary); color: white; text-align: center; padding: 12px; font-size: 14px; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; border-bottom: 1px solid var(--border); }
+    .logo { font-size: 24px; font-weight: 700; color: var(--secondary); text-decoration: none; }
+    .nav-menu { display: flex; gap: 32px; }
+    .nav-menu a { font-size: 14px; font-weight: 500; color: var(--text); text-decoration: none; }
+    .nav-menu a.active { color: var(--secondary); }
+    .nav-utils { display: flex; gap: 20px; }
+    .nav-utils a { font-size: 20px; color: var(--text); text-decoration: none; }
+
+    .hero { padding: 80px 40px; text-align: center; background: url('../../images/감성컷/260123-prooted58075.jpg') center/cover no-repeat; position: relative; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); }
+    .hero-label { position: relative; z-index: 1; font-size: 13px; letter-spacing: 2px; color: rgba(255,255,255,0.8); margin-bottom: 16px; }
+    .hero h1 { position: relative; z-index: 1; font-size: 40px; font-weight: 600; color: white; margin-bottom: 24px; line-height: 1.4; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .hero p { position: relative; z-index: 1; font-size: 16px; color: rgba(255,255,255,0.9); line-height: 1.8; max-width: 500px; margin: 0 auto; text-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+
+    .philosophy { padding: 60px 40px; background: white; }
+    .philosophy .container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .phil-card { text-align: center; padding: 40px 24px; }
+    .phil-card h3 { font-size: 18px; font-weight: 600; color: var(--primary); margin-bottom: 12px; }
+    .phil-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    .lines { padding: 60px 40px; background: var(--surface); }
+    .lines .container { max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: 24px; font-weight: 600; color: var(--primary); margin-bottom: 32px; text-align: center; }
+
+    .line-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .line-card { background: white; border-radius: 12px; overflow: hidden; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+    .line-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .line-image { height: 200px; }
+    .line-image.purple { background: url('../../images/감성컷/IMG_7885.jpg') center/cover no-repeat; }
+    .line-image.green { background: url('../../images/감성컷/IMG_1877.jpg') center/cover no-repeat; }
+    .line-image.yellow { background: url('../../images/옐로우트리트먼트/260123-prooted58209.jpg') center/cover no-repeat; }
+    .line-content { padding: 24px; }
+    .line-tag { font-size: 12px; letter-spacing: 1px; margin-bottom: 8px; }
+    .line-tag.purple { color: var(--secondary); }
+    .line-tag.green { color: var(--green); }
+    .line-tag.yellow { color: var(--yellow); }
+    .line-content h3 { font-size: 20px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+    .line-content .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .line-content p { font-size: 14px; color: var(--text); line-height: 1.6; margin-bottom: 16px; }
+    .line-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tag { font-size: 11px; padding: 4px 10px; border-radius: 12px; }
+    .tag.purple { background: #F5F0FA; color: var(--secondary); }
+    .tag.green { background: #E8F5E9; color: var(--green); }
+    .tag.yellow { background: #FFF8E1; color: #F57F17; }
+    .line-link { font-size: 13px; font-weight: 500; color: var(--secondary); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+
+    .promise { padding: 80px 40px; background: white; }
+    .promise .container { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .promise h2 { font-size: 28px; font-weight: 600; color: var(--primary); margin-bottom: 48px; }
+    .promise-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+    .promise-item { text-align: center; }
+    .promise-icon { font-size: 32px; margin-bottom: 12px; height: 80px; display: flex; align-items: center; justify-content: center; }
+    .promise-item h4 { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+    .promise-item p { font-size: 12px; color: var(--muted); }
+
+    .footer { background: var(--primary); color: white; padding: 40px; text-align: center; }
+    .footer-logo { font-size: 20px; font-weight: 700; }
+
+    @media (max-width: 1024px) { .philosophy .container, .line-cards { grid-template-columns: 1fr; } .promise-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px) { .header { padding: 12px 20px; } .nav-menu { display: none; } .hero, .philosophy, .lines, .promise { padding: 40px 20px; } .hero h1 { font-size: 28px; } .promise-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="promo-bar">🎁 첫구매 최대 60% 할인 + 5,000원 쿠폰</div>
+  <header class="header">
+    <a href="../index.html" class="logo"><img src="../../images/로고/prtd_logo_BK.png" alt="PROOTED" style="height: 34px;"></a>
+    <nav class="nav-menu"><a href="../shop/index.html">SHOP</a><a href="index.html" class="active">SUPERFOOD STORY</a><a href="../brand/index.html">BRAND</a><a href="#">COMMUNITY</a></nav>
+    <div class="nav-utils"><a href="#">🔍</a><a href="#">👤</a><a href="#">🛒</a></div>
+  </header>
+
+  <section class="hero">
+    <p class="hero-label">SUPERFOOD STORY</p>
+    <h1>Rooted in Superfood,<br>Proven by Science</h1>
+    <p>국내산 무안 적양파를 비롯한 핵심 원료와<br>20여 가지 자연 유래 부스터를<br>최적의 비율로 배합합니다.</p>
+  </section>
+
+  <section class="philosophy">
+    <div class="container">
+      <div class="phil-card"><h3>Origin & Synergy</h3><p>슈퍼푸드 원물 그대로의 생명력.<br>뿌리, 잎, 열매의 시너지.</p></div>
+      <div class="phil-card"><h3>Clinical Efficacy</h3><p>탈락 모발 수 감소<br>두피 탄력 개선<br>모발 인장 강도 개선</p></div>
+      <div class="phil-card"><h3>Clean Formula</h3><p>설페이트 / 파라벤 / 실리콘 FREE<br>한국 비건 인증</p></div>
+    </div>
+  </section>
+
+  <section class="lines">
+    <div class="container">
+      <h2 class="section-title">3가지 슈퍼푸드 라인</h2>
+      <div class="line-cards">
+        <a href="purple.html" class="line-card">
+          <div class="line-image purple"></div>
+          <div class="line-content">
+            <p class="line-tag purple">PURPLE LINE</p>
+            <h3>Purple Complex</h3>
+            <p class="subtitle">Anti-Hair Loss & Antioxidant</p>
+            <p>무안 적양파를 비롯한 8가지 퍼플 슈퍼푸드가 두피에 힘을 불어넣습니다.</p>
+            <div class="line-tags"><span class="tag purple">#탈모완화</span><span class="tag purple">#두피탄력</span><span class="tag purple">#무안적양파</span></div>
+            <span class="line-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="green.html" class="line-card">
+          <div class="line-image green"></div>
+          <div class="line-content">
+            <p class="line-tag green">GREEN LINE</p>
+            <h3>Green Complex</h3>
+            <p class="subtitle">Soothing & Deep Cleansing</p>
+            <p>케일, 시금치 등 그린 슈퍼푸드가 두피를 맑고 건강하게 정화합니다.</p>
+            <div class="line-tags"><span class="tag green">#두피진정</span><span class="tag green">#수분진정</span><span class="tag green">#그린클렌즈</span></div>
+            <span class="line-link">자세히 보기 →</span>
+          </div>
+        </a>
+        <a href="yellow.html" class="line-card">
+          <div class="line-image yellow"></div>
+          <div class="line-content">
+            <p class="line-tag yellow">YELLOW LINE</p>
+            <h3>Yellow Complex</h3>
+            <p class="subtitle">Damage Repair & Protein</p>
+            <p>바나나, 달걀 등 옐로우 슈퍼푸드가 극손상 모발에 단백질을 채웁니다.</p>
+            <div class="line-tags"><span class="tag yellow">#극손상케어</span><span class="tag yellow">#단백질폭탄</span><span class="tag yellow">#물미역광채</span></div>
+            <span class="line-link">자세히 보기 →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="promise">
+    <div class="container">
+      <h2>OUR PROMISE</h2>
+      <div class="promise-grid">
+        <div class="promise-item"><div class="promise-icon">🔬</div><h4>임상 검증</h4><p>인체적용시험 완료</p></div>
+        <div class="promise-item"><div class="promise-icon"><img src="../../images/아이콘/vegan.png" alt="비건 인증" style="height: 80px;"></div><h4>비건 인증</h4><p>한국비건인증원</p></div>
+        <div class="promise-item"><div class="promise-icon">✓</div><h4>설페이트 FREE</h4><p>두피 자극 최소화</p></div>
+        <div class="promise-item"><div class="promise-icon">✓</div><h4>파라벤 FREE</h4><p>안심 포뮬러</p></div>
+        <div class="promise-item"><div class="promise-icon">✓</div><h4>실리콘 FREE</h4><p>건강한 두피 호흡</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="footer-logo"><img src="../../images/로고/prtd_logo_WH.png" alt="PROOTED" style="height: 20px;"></div></footer>
+</body>
+</html>
